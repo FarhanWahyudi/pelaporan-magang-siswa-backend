@@ -10,6 +10,7 @@ class Magang extends Model
 {
     protected $fillable = [
         'user_id',
+        'siswa_id',
         'dudi_id',
         'guru_id',
         'status',
@@ -21,6 +22,11 @@ class Magang extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function siswa(): BelongsTo
+    {
+        return $this->belongsTo(Siswa::class);
     }
 
     public function dudi(): BelongsTo

@@ -17,14 +17,14 @@ class DashboardController extends Controller
         $totalDudi = Dudi::count();
         $totalSiswaMagang = Magang::where('status', 'aktif')->count();
         $logbookToday = Logbook::whereDate('created_at', Carbon::today())->count();
-        $magangTerbaru = Magang::latest()->with('user', 'dudi')->take(2)->get();
+        $magangTerbaru = Magang::with('user.siswa')->latest()->with('user', 'dudi')->take(2)->get();
         $logbookTerbaru = Logbook::latest()->take(3)->get();
         $dudiAktif = Dudi::whereHas('magangs', function ($query) {
                         $query->where('status', 'aktif');
                     })->withCount(['magangs as total_siswa' => function ($query) {
                         $query->where('status', 'aktif');
                     }])->take(3)->get();
-        $totalMagang = Magang::count();
+        $totalMagang = Magang::whereIn('status', ['aktif', 'pending'])->count();
 
         return response()->json([
             'total_siswa' => $totalSiswa,
