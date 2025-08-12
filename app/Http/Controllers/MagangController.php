@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Dudi;
 use App\Models\Magang;
 use App\Models\Siswa;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class MagangController extends Controller
@@ -113,5 +114,15 @@ class MagangController extends Controller
             'message' => 'Berhasil menambahkan Data Magang',
             'data' => $magang
         ]);
+    }
+
+    public function exportPdf()
+    {
+        $dataMagang = Magang::with(['user.siswa', 'dudi'])->get();
+
+        $pdf = Pdf::loadView('pdf.magang', [
+            'dataMagang' => $dataMagang
+        ]);
+        return $pdf->stream('Data Mahasiswa.pdf');
     }
 }

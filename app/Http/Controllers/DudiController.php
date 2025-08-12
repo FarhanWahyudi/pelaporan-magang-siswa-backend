@@ -19,9 +19,7 @@ class DudiController extends Controller
         ])->get()->filter(function ($dudi) {
             return $dudi->magang_aktif_count > 0;
         })->avg('magang_aktif_count');
-        $dudi = Dudi::withCount(['magangs as siswa_magang' => function ($query) {
-            $query->where('status', 'aktif');
-        }])->get();
+        $dudi = Dudi::withCount(['magangs as siswa_magang'])->get();
 
         return response()->json([
             'total_dudi' => $totalDudi,
